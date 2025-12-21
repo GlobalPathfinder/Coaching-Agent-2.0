@@ -14,6 +14,15 @@ This document outlines the incremental development plan to evolve the Coaching A
 
 **Total Drops:** 10 releases over 3 phases
 
+**Team Composition:** Claude (AI developer) + Business Analyst, working 2 hours per day
+
+**Development Approach:** Sequential (safe) - each drop fully complete before moving to next
+
+**Historical Context:**
+- V1.0 developed in ~10 hours (full Level 2 agent architecture)
+- V2.0 developed in ~4 hours (enhanced UX and optimization)
+- V3.0 estimated at ~110-170 hours total development time
+
 ---
 
 ## Table of Contents
@@ -31,20 +40,70 @@ This document outlines the incremental development plan to evolve the Coaching A
 
 ## Release Overview
 
-| Drop | Focus Area | Key Deliverables | Complexity | Est. Effort |
-|------|------------|------------------|------------|-------------|
-| **V2.1** | Foundation | OAuth infra, DB setup, config mgmt | Medium | 2-3 weeks |
-| **V2.2** | LinkedIn Integration | OAuth flow, API calls, profile retrieval | High | 3-4 weeks |
-| **V2.3** | Document Processing | File upload, parsing, storage | Medium | 2-3 weeks |
-| **V2.4** | RAG System | Embeddings, vector search, chunking | High | 3-4 weeks |
-| **V2.5** | Persistent Memory | ChromaDB production, multi-session | Medium | 2 weeks |
-| **V2.6** | Learning System | Interaction tracking, preferences | Medium | 2-3 weeks |
-| **V2.7** | Output Enhancement | PDF export, email delivery | Low | 1-2 weeks |
-| **V2.8** | Calendar Integration | Google/Outlook APIs, scheduling | Medium | 2-3 weeks |
-| **V2.9** | Web UI Foundation | API server, authentication, basic UI | High | 4-5 weeks |
-| **V3.0** | Production Release | Dashboard, polish, deployment | High | 3-4 weeks |
+| Drop | Focus Area | Key Deliverables | Complexity | Est. Hours | Est. Days @ 2hr/day |
+|------|------------|------------------|------------|------------|---------------------|
+| **V2.1** | Foundation | OAuth infra, DB setup, config mgmt | Medium | 8-12 | 4-6 days |
+| **V2.2** | LinkedIn Integration | OAuth flow, API calls, profile retrieval | High | 12-18 | 6-9 days |
+| **V2.3** | Document Processing | File upload, parsing, storage | Medium | 8-14 | 4-7 days |
+| **V2.4** | RAG System | Embeddings, vector search, chunking | High | 15-25 | 8-13 days |
+| **V2.5** | Persistent Memory | ChromaDB production, multi-session | Medium | 6-10 | 3-5 days |
+| **V2.6** | Learning System | Interaction tracking, preferences | Medium | 10-15 | 5-8 days |
+| **V2.7** | Output Enhancement | PDF export, email delivery | Low | 5-8 | 3-4 days |
+| **V2.8** | Calendar Integration | Google/Outlook APIs, scheduling | Medium | 10-15 | 5-8 days |
+| **V2.9** | Web UI Foundation | API server, authentication, basic UI | High | 20-30 | 10-15 days |
+| **V3.0** | Production Release | Dashboard, polish, deployment | High | 15-25 | 8-13 days |
 
-**Total Estimated Timeline:** 24-33 weeks (6-8 months)
+**Total Estimated Timeline:** 109-172 hours | 56-88 days | **~3 months** (12 weeks)
+
+**Note:** Calendar days assume consistent 2-hour sessions. External dependencies (API approvals, OAuth verification) may add 1-2 weeks of waiting time not reflected in development hours.
+
+---
+
+## Timeline Methodology
+
+### Team Velocity Analysis
+
+**Historical Performance:**
+- **V1.0 (10 hours):** Complete Level 2 agent with security, tools, memory, orchestration, observability
+- **V2.0 (4 hours):** Interactive UX, simplified memory, model optimization, enhanced documentation
+- **Efficiency Factor:** 8-12x faster than traditional development due to AI-assisted development
+
+**V3.0 Considerations:**
+- Real API integrations require actual testing and debugging (slower than pure code generation)
+- OAuth flows need validation with live providers
+- Database setup and migrations require careful testing
+- UI/UX decisions benefit from iteration
+- **Conservative efficiency estimate:** 7-8x faster than traditional development
+
+**Time Allocation per 2-hour Session:**
+- Code development: ~60-90 minutes
+- Testing & validation: ~20-30 minutes
+- Documentation: ~10-15 minutes
+
+### Development Approach: Sequential (Safe)
+
+**Why Sequential:**
+- Each drop fully tested before proceeding
+- Learning from each phase informs next phase
+- Reduces risk of compounding errors
+- Allows for course correction
+- Production-quality at each stage
+
+**Alternative Approaches:**
+- **Fast Track (2 months):** Combine drops, accept "good enough" quality, plan V3.1 polish
+- **Phased Launch (3.5 months):** Deploy to users after each phase for feedback
+- **Current Plan (3 months):** Best balance of speed and quality
+
+### External Dependencies & Blockers
+
+| Dependency | Estimated Wait Time | Mitigation Strategy |
+|------------|---------------------|---------------------|
+| LinkedIn API app approval | 1-2 weeks | Apply early in V2.1, continue other work |
+| OAuth provider verification | 3-5 days | Set up during V2.1 foundation work |
+| Cloud infrastructure setup | 1-3 days | Handle during V2.1, reuse for later drops |
+| Domain/DNS configuration | 1-2 days | Prepare during V2.8, ready for V2.9 |
+
+**Total potential waiting time:** 2-3 weeks (overlapped with development work where possible)
 
 ---
 
@@ -53,6 +112,15 @@ This document outlines the incremental development plan to evolve the Coaching A
 ### V2.1 - Foundation for External Integrations
 
 **Objective:** Establish infrastructure for OAuth, database persistence, and secure configuration management.
+
+**Estimated Effort:** 8-12 hours | 4-6 days @ 2hr/day
+
+**Timeline Breakdown:**
+- OAuth infrastructure (using Authlib): 2-3 hours
+- PostgreSQL + SQLAlchemy setup: 2-3 hours
+- Config management: 1-2 hours
+- Basic testing: 2-3 hours
+- Refactoring existing code: 1-2 hours
 
 #### Deliverables
 
@@ -155,6 +223,17 @@ redis>=5.0.1             # Token caching
 
 **Objective:** Replace simulated LinkedIn tool with real LinkedIn API integration.
 
+**Estimated Effort:** 12-18 hours | 6-9 days @ 2hr/day
+
+**Timeline Breakdown:**
+- LinkedIn OAuth flow: 3-4 hours (includes testing with real LinkedIn)
+- API client implementation: 3-4 hours
+- Data mapping and validation: 2-3 hours
+- Error handling and edge cases: 2-3 hours
+- Integration testing: 2-4 hours
+
+**Note:** LinkedIn API app approval may take 1-2 weeks (external dependency). Apply early and continue other work in parallel.
+
 #### Deliverables
 
 1. **LinkedIn OAuth Implementation**
@@ -255,6 +334,15 @@ w_member_social  # Optional: for future features
 ### V2.3 - Document Processing Foundation
 
 **Objective:** Enable users to upload and parse documents (resumes, values assessments, career journals).
+
+**Estimated Effort:** 8-14 hours | 4-7 days @ 2hr/day
+
+**Timeline Breakdown:**
+- File upload system: 2-3 hours
+- PDF/Word parsing: 2-3 hours
+- Resume extraction logic: 2-3 hours
+- Storage integration (S3 or local): 1-2 hours
+- Testing with various documents: 2-3 hours
 
 #### Deliverables
 
@@ -370,6 +458,18 @@ pytesseract>=0.3.10       # OCR (optional)
 
 **Objective:** Implement semantic search over user documents to enhance AI recommendations.
 
+**Estimated Effort:** 15-25 hours | 8-13 days @ 2hr/day
+
+**Timeline Breakdown:**
+- Chunking implementation: 3-4 hours
+- Embedding integration: 2-3 hours
+- ChromaDB vector search: 3-4 hours
+- Context building: 2-3 hours
+- LLM integration: 2-3 hours
+- Quality tuning & experimentation: 3-8 hours (iterative process)
+
+**Note:** This is the longest drop in Phase 1 due to quality tuning requirements. Accept "good enough" for 15 hours, or optimize thoroughly for 25 hours.
+
 #### Deliverables
 
 1. **Embedding Generation**
@@ -483,6 +583,16 @@ faiss-cpu>=1.7.4               # Optional: faster vector search
 
 **Objective:** Replace in-memory storage with persistent ChromaDB for long-term context retention across sessions.
 
+**Estimated Effort:** 6-10 hours | 3-5 days @ 2hr/day
+
+**Timeline Breakdown:**
+- ChromaDB persistent config: 1-2 hours
+- Session management: 2-3 hours
+- Memory hierarchy (working/short/long-term): 2-3 hours
+- Migration and testing: 1-2 hours
+
+**Note:** Building on V2.4's ChromaDB work makes this mostly refactoring with clear requirements.
+
 #### Deliverables
 
 1. **ChromaDB Production Setup**
@@ -585,6 +695,16 @@ collection_name = f"user_{user_id}_memory"
 ### V2.6 - Learning System & Preference Modeling
 
 **Objective:** Track user interactions and outcomes to improve future recommendations.
+
+**Estimated Effort:** 10-15 hours | 5-8 days @ 2hr/day
+
+**Timeline Breakdown:**
+- Event tracking system: 3-4 hours
+- Preference modeling: 3-4 hours
+- Outcome tracking: 2-3 hours
+- Adaptive recommendations: 2-4 hours
+
+**Note:** Simple click tracking = 10 hours; ML-based preference learning = 15 hours.
 
 #### Deliverables
 
@@ -701,6 +821,16 @@ coaching_agent/
 ### V2.7 - PDF Export & Email Delivery
 
 **Objective:** Enable users to receive professional PDF roadmaps via email.
+
+**Estimated Effort:** 5-8 hours | 3-4 days @ 2hr/day
+
+**Timeline Breakdown:**
+- PDF generation with templates: 2-3 hours
+- Email integration (SendGrid): 1-2 hours
+- Template system: 1-2 hours
+- Testing: 1 hour
+
+**Note:** Well-established libraries make this straightforward.
 
 #### Deliverables
 
@@ -821,6 +951,17 @@ premailer>=3.10.0          # Inline CSS for email
 
 **Objective:** Automatically schedule action items from roadmaps into user calendars.
 
+**Estimated Effort:** 10-15 hours | 5-8 days @ 2hr/day
+
+**Timeline Breakdown:**
+- Google Calendar OAuth + API: 3-4 hours
+- Microsoft Graph API: 3-4 hours
+- Smart scheduling logic: 2-3 hours
+- Reminder system: 1-2 hours
+- Testing: 1-2 hours
+
+**Note:** OAuth setup is fast with existing V2.1 infrastructure. API integration is straightforward with good documentation.
+
 #### Deliverables
 
 1. **Google Calendar Integration**
@@ -933,6 +1074,16 @@ coaching_agent/
 ### V2.9 - Web UI Foundation
 
 **Objective:** Create a web-based interface with API backend for browser access.
+
+**Estimated Effort:** 20-30 hours | 10-15 days @ 2hr/day
+
+**Timeline Breakdown:**
+- FastAPI backend setup: 4-5 hours (API routes, auth, docs)
+- React frontend: 10-15 hours (components, flows, styling)
+- Integration & testing: 4-6 hours (E2E tests, bug fixes)
+- Deployment setup: 2-4 hours
+
+**Note:** This is the largest single drop. Lower bound (20 hrs) = minimal viable UI; Upper bound (30 hrs) = polished professional UI.
 
 #### Deliverables
 
@@ -1122,6 +1273,18 @@ WS     /ws/roadmap/generate
 
 **Objective:** Final polish, progress dashboard, model orchestration, and production deployment.
 
+**Estimated Effort:** 15-25 hours | 8-13 days @ 2hr/day
+
+**Timeline Breakdown:**
+- Progress dashboard: 4-6 hours (UI components, analytics backend, visualization)
+- Model team orchestration: 3-4 hours (router implementation, model integration)
+- Production infrastructure: 4-6 hours (Docker = 4 hrs, Kubernetes = 6 hrs)
+- Monitoring/logging: 2-3 hours
+- Documentation & polish: 2-3 hours
+- Final testing: 2-3 hours
+
+**Note:** Infrastructure complexity is the main variable. Docker-only deployment = 15 hours; Full K8s = 25 hours.
+
 #### Deliverables
 
 1. **Progress Dashboard**
@@ -1297,6 +1460,24 @@ class ModelRouter:
 ---
 
 ## Infrastructure Requirements
+
+### Timeline-Aware Infrastructure Strategy
+
+Given the 3-month development timeline, infrastructure can be scaled incrementally:
+
+**Phase 1 (Months 1-2):** Development & Testing
+- Local development (PostgreSQL, ChromaDB)
+- Free tier cloud services (Heroku/Render for testing)
+- No production costs
+
+**Phase 2 (Month 2-3):** Staging & Pre-Production
+- Small cloud instances for staging
+- Test with real users (beta)
+- Estimated cost: $100-300/month
+
+**Phase 3 (Month 3+):** Production Launch
+- Scale to production infrastructure (see below)
+- Estimated cost: $500-2,125/month (scales with users)
 
 ### Minimum Production Infrastructure
 
@@ -1540,6 +1721,21 @@ class ModelRouter:
 - Sentry (error tracking)
 - Datadog (monitoring)
 
+### Development Timeline Summary
+
+**Team:** Claude (AI developer) + Business Analyst
+**Working Hours:** 2 hours per day
+**Total Development Effort:** 109-172 hours
+**Calendar Timeline:** 56-88 days (8-12 weeks)
+**Realistic Estimate with Buffers:** **3 months (12 weeks)**
+
+**Phase Breakdown:**
+- Phase 1 (Real Data Sources): 43-69 hours → 5-7 weeks
+- Phase 2 (Persistent Memory): 16-25 hours → 2 weeks
+- Phase 3 (Enhanced Output & UI): 50-78 hours → 5-8 weeks
+
+**External Dependencies:** Add 1-2 weeks for API approvals (LinkedIn, OAuth providers)
+
 ### Reference Links
 
 - [Original V1.0 Capstone](https://www.kaggle.com/competitions/agents-intensive-capstone-project/writeups/coach-agent)
@@ -1564,7 +1760,7 @@ class ModelRouter:
 
 ---
 
-**Document Version:** 1.0
+**Document Version:** 1.1
 **Last Updated:** December 21, 2025
 **Next Review:** After V2.3 completion
 
@@ -1575,6 +1771,7 @@ class ModelRouter:
 | Version | Date | Changes | Author |
 |---------|------|---------|--------|
 | 1.0 | 2025-12-21 | Initial plan created | Claude |
+| 1.1 | 2025-12-21 | Updated with revised timelines based on team velocity (Claude + BA, 2hrs/day). Reduced from 6-8 months to 3 months based on historical performance (V1.0: 10hrs, V2.0: 4hrs). Added detailed hour breakdowns per drop. | Claude |
 
 ---
 
