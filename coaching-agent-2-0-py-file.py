@@ -12,7 +12,7 @@ Author: Lisa Dorenfest
 Created: December 2025
 
 For documentation and setup instructions, see:
-https://github.com/[your-username]/Coaching-Agent-2.0
+https://github.com/GlobalPathfinder/Coaching-Agent-2.0
 """
 
 # ============================================================================
