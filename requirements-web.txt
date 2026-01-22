@@ -1,0 +1,17 @@
+# Flask Web Application Requirements for Coaching Agent 2.0
+
+# Web Framework
+Flask==3.0.0
+Werkzeug==3.0.1
+
+# Google Gemini AI
+google-generativeai==0.3.2
+
+# Optional: For enhanced features
+# chromadb==0.4.22  # Uncomment for vector-based memory
+# opentelemetry-api==1.37.0  # Uncomment for observability
+# opentelemetry-sdk==1.37.0  # Uncomment for tracing
+# tiktoken==0.5.2  # Uncomment for token counting
+
+# Development
+python-dotenv==1.0.0  # For environment variable management

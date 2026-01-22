@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coaching Agent 2.0 - AI Career Transition Planning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">🎯</span>
+                <span class="logo-text">Coaching Agent 2.0</span>
+            </div>
+            <div class="tagline">AI-Powered Career Transition Planning</div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Introduction Section -->
+            <section class="intro-section" id="introSection">
+                <div class="intro-card">
+                    <h1>Welcome to Your Career Transition Journey</h1>
+                    <p class="intro-text">
+                        I'm your AI-powered career coach, designed to help mid-career professionals like you
+                        explore and plan strategic career transitions. Together, we'll analyze multiple career
+                        scenarios and create a personalized 30/60/90 day action roadmap.
+                    </p>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">📊</div>
+                            <h3>Scenario Analysis</h3>
+                            <p>Compare multiple career paths side-by-side with data-driven insights</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🗺️</div>
+                            <h3>Action Roadmap</h3>
+                            <p>Get a detailed 30/60/90 day plan with specific, actionable steps</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3>Decision Framework</h3>
+                            <p>Validate your choice with structured decision-making tools</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🤖</div>
+                            <h3>AI-Powered Insights</h3>
+                            <p>Leverage advanced AI to analyze your unique profile and goals</p>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" onclick="startCoaching()">
+                        Get Started with Your Career Roadmap →
+                    </button>
+                </div>
+            </section>
+
+            <!-- Profile Form Section -->
+            <section class="form-section hidden" id="formSection">
+                <div class="form-card">
+                    <div class="form-header">
+                        <h2>Tell Me About Yourself</h2>
+                        <p>Share your current situation and career aspirations so I can create a personalized roadmap for you.</p>
+                    </div>
+
+                    <form id="profileForm">
+                        <!-- Current Role -->
+                        <div class="form-group">
+                            <label for="jobTitle">
+                                <span class="label-text">Current Job Title</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="jobTitle"
+                                name="job_title"
+                                placeholder="e.g., Senior Software Engineer"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="company">
+                                <span class="label-text">Current Company</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="company"
+                                name="company"
+                                placeholder="e.g., Tech Corp"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="experience">
+                                <span class="label-text">Years of Experience</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <input
+                                type="number"
+                                id="experience"
+                                name="experience"
+                                placeholder="e.g., 8"
+                                min="0"
+                                max="50"
+                                required
+                            />
+                        </div>
+
+                        <!-- Values & Interests -->
+                        <div class="form-group">
+                            <label for="values">
+                                <span class="label-text">Core Values</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <textarea
+                                id="values"
+                                name="values"
+                                rows="3"
+                                placeholder="What matters most to you in your career? (e.g., work-life balance, making an impact, continuous learning, financial security)"
+                                required
+                            ></textarea>
+                            <small class="field-hint">List 3-5 core values that guide your career decisions</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interests">
+                                <span class="label-text">Professional Interests</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <textarea
+                                id="interests"
+                                name="interests"
+                                rows="3"
+                                placeholder="What aspects of work energize you? (e.g., solving complex problems, leading teams, mentoring, innovation)"
+                                required
+                            ></textarea>
+                            <small class="field-hint">Describe what you enjoy doing professionally</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goals">
+                                <span class="label-text">Career Goals</span>
+                                <span class="label-required">*</span>
+                            </label>
+                            <textarea
+                                id="goals"
+                                name="goals"
+                                rows="3"
+                                placeholder="What do you want to achieve in the next 1-3 years? (e.g., transition to management, start a consulting practice, switch industries)"
+                                required
+                            ></textarea>
+                            <small class="field-hint">Be specific about your short to medium-term aspirations</small>
+                        </div>
+
+                        <!-- Career Scenarios -->
+                        <div class="scenarios-section">
+                            <h3>Career Scenarios to Evaluate</h3>
+                            <p class="section-description">
+                                Share 3 different career paths you're considering. I'll analyze each one and help you make an informed decision.
+                            </p>
+
+                            <div class="form-group">
+                                <label for="scenario1">
+                                    <span class="label-text">Scenario 1</span>
+                                    <span class="label-required">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="scenario1"
+                                    name="scenario_1"
+                                    placeholder="e.g., Transition to Engineering Manager at current company"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="scenario2">
+                                    <span class="label-text">Scenario 2</span>
+                                    <span class="label-required">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="scenario2"
+                                    name="scenario_2"
+                                    placeholder="e.g., Join a startup as a founding engineer"
+                                    required
+                                />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="scenario3">
+                                    <span class="label-text">Scenario 3</span>
+                                    <span class="label-required">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="scenario3"
+                                    name="scenario_3"
+                                    placeholder="e.g., Start freelancing and consulting business"
+                                    required
+                                />
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="backToIntro()">
+                                ← Back
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="submitBtn">
+                                Generate My Roadmap →
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Loading Section -->
+            <section class="loading-section hidden" id="loadingSection">
+                <div class="loading-card">
+                    <div class="loading-spinner"></div>
+                    <h2>Analyzing Your Career Path...</h2>
+                    <p class="loading-text">
+                        I'm evaluating your scenarios, analyzing market trends, and crafting
+                        your personalized 30/60/90 day action roadmap. This may take a moment.
+                    </p>
+                    <div class="loading-steps">
+                        <div class="loading-step active">
+                            <span class="step-icon">✓</span>
+                            <span class="step-text">Processing your profile</span>
+                        </div>
+                        <div class="loading-step">
+                            <span class="step-icon">⟳</span>
+                            <span class="step-text">Analyzing career scenarios</span>
+                        </div>
+                        <div class="loading-step">
+                            <span class="step-icon">⏳</span>
+                            <span class="step-text">Generating action roadmap</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section hidden" id="resultsSection">
+                <div class="results-header">
+                    <h2>Your Personalized Career Transition Roadmap</h2>
+                    <div class="results-meta">
+                        <span class="meta-item">
+                            <span class="meta-icon">📊</span>
+                            <span id="scenariosCount">3 Scenarios Analyzed</span>
+                        </span>
+                        <span class="meta-item">
+                            <span class="meta-icon">⏰</span>
+                            <span id="timestamp">Generated just now</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="roadmap-content" id="roadmapContent">
+                    <!-- Roadmap will be inserted here -->
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-secondary" onclick="location.reload()">
+                        ← Start New Analysis
+                    </button>
+                    <button class="btn btn-outline" onclick="printRoadmap()">
+                        🖨️ Print Roadmap
+                    </button>
+                    <button class="btn btn-outline" onclick="downloadRoadmap()">
+                        💾 Download as PDF
+                    </button>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section hidden" id="errorSection">
+                <div class="error-card">
+                    <div class="error-icon">⚠️</div>
+                    <h2>Oops! Something went wrong</h2>
+                    <p class="error-message" id="errorMessage">
+                        We encountered an error while generating your roadmap. Please try again.
+                    </p>
+                    <button class="btn btn-primary" onclick="location.reload()">
+                        Try Again
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Coaching Agent 2.0 | AI-Powered Career Coaching |
+                <a href="https://github.com/GlobalPathfinder/Coaching-Agent-2.0" target="_blank">View on GitHub</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
